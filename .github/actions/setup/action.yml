@@ -11,7 +11,11 @@ inputs:
     type: boolean
     default: false
     required: false
-# TODO outputs?
+  gradle-warm:
+    description: "Pre-fetch Gradle plugins and dependencies with retry logic."
+    type: boolean
+    default: false # set to true if most workflows build with Gradle
+    required: false
 
 runs:
   using: "composite"
@@ -129,3 +133,22 @@ runs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v5
+
+      - name: MT warm Gradle dependencies
+        if: ${{ inputs.warm-gradle == 'true' }}
+        shell: bash
+        run: |
+          max_attempts=3
+          for attempt in $(seq 1 ${max_attempts}); do
+            echo "[MT] > Warming Gradle dependencies (attempt ${attempt}/${max_attempts})..."
+            if timeout 10m ./gradlew dependencies --no-daemon --stacktrace; then
+              echo "[MT] > Gradle dependencies warmed successfully."
+              break
+            elif [[ ${attempt} -lt ${max_attempts} ]]; then
+              echo "[MT] > Gradle dependency resolution failed or timed out, retrying in 20 seconds..."
+              sleep 20
+            else
+              echo "[MT] > Gradle dependency resolution failed after ${attempt} attempts."
+              exit 1
+            fi
+          done
