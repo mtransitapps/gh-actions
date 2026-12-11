@@ -133,6 +133,8 @@ runs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v5
+        with:
+          cache-read-only: ${{ inputs.gradle-warm != 'true' }} # allow writing cache
 
       - name: MT warm Gradle dependencies
         if: ${{ inputs.gradle-warm == 'true' }}
