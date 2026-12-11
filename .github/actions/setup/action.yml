@@ -141,7 +141,7 @@ runs:
           max_attempts=3
           for attempt in $(seq 1 ${max_attempts}); do
             echo "[MT] > Warming Gradle dependencies (attempt ${attempt}/${max_attempts})..."
-            if timeout 10m ./gradlew dependencies --no-daemon --stacktrace; then
+            if timeout 10m ./gradlew dependencies --no-configure-on-demand --warning-mode all --stacktrace; then
               echo "[MT] > Gradle dependencies warmed successfully."
               break
             elif [[ ${attempt} -lt ${max_attempts} ]]; then
