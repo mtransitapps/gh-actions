@@ -135,7 +135,7 @@ runs:
         uses: gradle/actions/setup-gradle@v5
 
       - name: MT warm Gradle dependencies
-        if: ${{ inputs.warm-gradle == 'true' }}
+        if: ${{ inputs.gradle-warm == 'true' }}
         shell: bash
         run: |
           max_attempts=3
