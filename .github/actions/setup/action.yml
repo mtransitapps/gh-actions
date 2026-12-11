@@ -145,7 +145,8 @@ runs:
               echo "[MT] > Gradle dependencies warmed successfully."
               break
             elif [[ ${attempt} -lt ${max_attempts} ]]; then
-              echo "[MT] > Gradle dependency resolution failed or timed out, retrying in 20 seconds..."
+              echo "[MT] > Gradle dependency resolution failed or timed out, stopping Gradle daemon and retrying in 20 seconds..."
+              ./gradlew --stop || true
               sleep 20
             else
               echo "[MT] > Gradle dependency resolution failed after ${attempt} attempts."
