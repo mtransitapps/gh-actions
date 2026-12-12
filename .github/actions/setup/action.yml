@@ -133,6 +133,8 @@ runs:
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v5
+        with:
+          cache-read-only: ${{ (github.event.repository == null || github.ref_name != github.event.repository.default_branch) && inputs.gradle-warm != 'true' }} # allow writing cache on default branch OR when gradle-warm=true
 
       - name: MT warm Gradle dependencies
         if: ${{ inputs.gradle-warm == 'true' }}
